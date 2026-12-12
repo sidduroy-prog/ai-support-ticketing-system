@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Support Desk — Sign in</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <h1>AI Support Ticketing</h1>
+      <p class="sub">Sign in to continue</p>
+      <div class="error-msg" id="errorMsg"></div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="email" value="customer@demo.com">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="password" value="demo123">
+      </div>
+      <button class="primary" onclick="login()">Sign in</button>
+      <div class="demo-accounts">
+        <div class="row" onclick="fill('customer@demo.com','demo123')"><span>Customer</span><b>customer@demo.com / demo123</b></div>
+        <div class="row" onclick="fill('asha@support.com','agent123')"><span>Agent</span><b>asha@support.com / agent123</b></div>
+        <div class="row" onclick="fill('admin@support.com','admin123')"><span>Admin</span><b>admin@support.com / admin123</b></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function fill(email, pw) {
+      document.getElementById('email').value = email;
+      document.getElementById('password').value = pw;
+    }
+    async function login() {
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const errBox = document.getElementById('errorMsg');
+      errBox.style.display = 'none';
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Login failed');
+        localStorage.setItem('st_token', data.token);
+        localStorage.setItem('st_user', JSON.stringify(data.user));
+        window.location.href = data.user.role === 'customer' ? '/customer.html' : '/agent.html';
+      } catch (e) {
+        errBox.textContent = e.message;
+        errBox.style.display = 'block';
+      }
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Enter') login(); });
+  </script>
+</body>
+</html>

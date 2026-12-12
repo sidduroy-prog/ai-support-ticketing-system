@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Agent Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">Support<span>Desk</span></div>
+    <div class="who">
+      <span id="userName"></span>
+      <button onclick="logout()">Log out</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <h1>Agent dashboard</h1>
+    <p class="sub">SLA, routing, and performance overview</p>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="tabs">
+      <div class="tab active" data-filter="all" onclick="setFilter('all', this)">All tickets</div>
+      <div class="tab" data-filter="open" onclick="setFilter('open', this)">Open</div>
+      <div class="tab" data-filter="resolved" onclick="setFilter('resolved', this)">Resolved</div>
+    </div>
+
+    <div class="panel">
+      <h3>Ticket queue</h3>
+      <div class="ticket-list" id="ticketList"><div class="empty">Loading…</div></div>
+    </div>
+
+    <div class="panel">
+      <h3>Agent performance</h3>
+      <div class="ticket-list" id="agentStats"></div>
+    </div>
+  </div>
+
+  <script src="agent.js"></script>
+</body>
+</html>

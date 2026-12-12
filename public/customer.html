@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Tickets</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">Support<span>Desk</span></div>
+    <div class="who">
+      <span id="userName"></span>
+      <button onclick="logout()">Log out</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="panel">
+      <h3>Raise a new ticket</h3>
+      <div class="field">
+        <label>Subject</label>
+        <input type="text" id="subject" placeholder="e.g. Payment failed but amount was deducted">
+      </div>
+      <div class="field">
+        <label>Describe the issue</label>
+        <textarea id="description" placeholder="Give as much detail as you can — this helps route it to the right team automatically."></textarea>
+      </div>
+      <button class="primary" style="width:auto;padding:9px 18px;" onclick="submitTicket()">Submit ticket</button>
+    </div>
+
+    <h1>My tickets</h1>
+    <p class="sub">Auto-classified and routed on submission</p>
+    <div class="ticket-list" id="ticketList"><div class="empty">Loading…</div></div>
+  </div>
+
+  <script src="customer.js"></script>
+</body>
+</html>
